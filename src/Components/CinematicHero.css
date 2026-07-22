@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Outfit:wght@300;400;700;900&display=swap');
+
+.luxury-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #0d001a;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Cinematic Lighting */
+.spotlight {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% -20%, rgba(120, 2, 6, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ambient-glow {
+  position: absolute;
+  bottom: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150%;
+  height: 50%;
+  background: radial-gradient(circle at 50% 100%, rgba(110, 56, 224, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Luxury Navbar */
+.luxury-nav {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+.luxury-nav a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+}
+
+.luxury-nav a:hover {
+  color: #780206;
+  text-shadow: 0 0 15px rgba(120, 2, 6, 0.5);
+}
+
+/* Content Layout */
+.hero-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-tagline {
+  font-size: 0.9rem;
+  letter-spacing: 12px;
+  text-transform: uppercase;
+  color: #D4AF37;
+  margin-bottom: 20px;
+  font-weight: 300;
+  animation: fade-in-up 1s ease-out;
+}
+
+.hero-name {
+  font-size: 8rem;
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+  background: linear-gradient(to bottom, #fff 0%, #780206 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.5));
+  animation: fade-in-up 1.2s ease-out 0.2s both;
+}
+
+.hero-role {
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 30px;
+  animation: fade-in-up 1.2s ease-out 0.4s both;
+}
+
+/* Premium Button */
+.cta-btn {
+  margin-top: 60px;
+  background: transparent;
+  border: 1px solid #780206;
+  padding: 18px 45px;
+  color: #D4AF37;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  animation: fade-in-up 1.2s ease-out 0.6s both;
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(120, 2, 6, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.cta-btn:hover::before {
+  left: 100%;
+}
+
+.cta-btn:hover {
+  background: #780206;
+  color: #fff;
+  box-shadow: 0 0 30px rgba(120, 2, 6, 0.4);
+}
+
+/* Background Large Text */
+.bg-title-large {
+  position: absolute;
+  font-size: 25vw;
+  font-weight: 900;
+  color: #ffffff;
+  opacity: 0.02;
+  z-index: 1;
+  pointer-events: none;
+  letter-spacing: -2vw;
+  white-space: nowrap;
+}
+
+/* Particles / Motion */
+.gold-particle {
+  position: absolute;
+  background: radial-gradient(circle, #780206 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0.3;
+  pointer-events: none;
+  animation: float-ambient 20s infinite linear;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float-ambient {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(30px, 50px) rotate(120deg); }
+  66% { transform: translate(-20px, 80px) rotate(240deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-name { font-size: 4rem; }
+  .hero-role { font-size: 0.8rem; letter-spacing: 5px; }
+  .luxury-nav { gap: 20px; padding: 20px; flex-wrap: wrap; }
+}

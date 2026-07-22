@@ -1,0 +1,264 @@
+/* Contact Section - Apple + Cyberpunk + AI Startup */
+
+.contact-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 120px 8%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 5;
+}
+
+.contact-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20vw;
+  font-weight: 900;
+  color: var(--cyber-cyan);
+  opacity: 0.01;
+  z-index: 1;
+  pointer-events: none;
+  font-family: var(--font-title);
+  letter-spacing: -0.5vw;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 0.9;
+  text-align: center;
+}
+
+.contact-container {
+  position: relative;
+  z-index: 10;
+  max-width: 660px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-headline {
+  font-family: var(--font-title);
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  text-align: center;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffffff, var(--cyber-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-subheadline {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+/* Glassmorphic Cyber Form */
+.contact-form {
+  position: relative;
+  background: rgba(12, 12, 18, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 45px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 100%;
+  margin-bottom: 35px;
+}
+
+/* Corner Form Brackets */
+.contact-form .card-bracket {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2.5px solid var(--cyber-cyan);
+  pointer-events: none;
+  z-index: 5;
+  transition: all 0.3s ease;
+}
+
+.contact-form .bracket-tl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+.contact-form .bracket-tr { top: 12px; right: 12px; border-left: none; border-bottom: none; border-color: var(--cyber-pink); }
+.contact-form .bracket-bl { bottom: 12px; left: 12px; border-right: none; border-top: none; border-color: var(--cyber-pink); }
+.contact-form .bracket-br { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+.contact-form:hover .card-bracket {
+  width: 18px;
+  height: 18px;
+}
+
+/* Input Fields */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-hud-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: rgba(0, 240, 255, 0.4);
+  background: rgba(0, 240, 255, 0.02);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+/* Secure Transmit Button */
+.submit-btn {
+  background: linear-gradient(90deg, var(--cyber-cyan), var(--cyber-pink));
+  color: #000000;
+  border: none;
+  padding: 16px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 240, 255, 0.5), 0 0 15px rgba(255, 0, 85, 0.3);
+  letter-spacing: 2.5px;
+}
+
+/* Telemetry Grid Footer */
+.uplink-status-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+  margin-bottom: 45px;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  padding-bottom: 15px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-item .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-item .dot-green {
+  background-color: #00ff66;
+  box-shadow: 0 0 8px #00ff66;
+}
+
+/* Glassmorphic Pill Social Link Icons */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.social-icon {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.social-icon:hover {
+  color: var(--cyber-cyan);
+  background: rgba(0, 240, 255, 0.05);
+  border-color: rgba(0, 240, 255, 0.3);
+  transform: translateY(-4px) rotate(8deg);
+  box-shadow: 0 10px 25px rgba(0, 240, 255, 0.25);
+}
+
+.social-icon.linkedin:hover {
+  color: var(--cyber-pink);
+  background: rgba(255, 0, 85, 0.05);
+  border-color: rgba(255, 0, 85, 0.3);
+  box-shadow: 0 10px 25px rgba(255, 0, 85, 0.25);
+}
+
+.social-icon.instagram:hover {
+  color: var(--ai-violet);
+  background: rgba(138, 43, 226, 0.05);
+  border-color: rgba(138, 43, 226, 0.3);
+  box-shadow: 0 10px 25px rgba(138, 43, 226, 0.25);
+}
+
+.social-icon.twitter:hover {
+  color: var(--cyber-cyan);
+  background: rgba(0, 240, 255, 0.05);
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 240, 255, 0.25);
+}
+
+/* Responsive grid layout queries */
+@media (max-width: 768px) {
+  .contact-headline {
+    font-size: 2.8rem;
+  }
+  .contact-form {
+    padding: 24px;
+    gap: 20px;
+  }
+  .uplink-status-footer {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+  }
+
+
+
+}

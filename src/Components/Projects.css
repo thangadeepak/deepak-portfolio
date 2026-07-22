@@ -1,0 +1,310 @@
+/* Projects Section - Apple + Cyberpunk + AI Startup */
+
+.projects-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 120px 8%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 5;
+}
+
+.projects-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24vw;
+  font-weight: 900;
+  color: var(--cyber-pink);
+  opacity: 0.012;
+  z-index: 1;
+  pointer-events: none;
+  font-family: var(--font-title);
+  letter-spacing: -0.5vw;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.projects-header {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 60px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.projects-title {
+  font-family: var(--font-title);
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #ffffff, var(--cyber-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Terminals Grid */
+.projects-grid {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 40px;
+}
+
+/* Holographic Project Card */
+.project-card {
+  position: relative;
+  background: rgba(12, 12, 18, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 0, 85, 0.3);
+  box-shadow: 0 30px 60px rgba(255, 0, 85, 0.08);
+}
+
+/* Corner cyber brackets */
+.project-card .card-bracket {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2.5px solid var(--cyber-pink);
+  pointer-events: none;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.project-card .bracket-tl { top: 12px; left: 12px; border-right: none; border-bottom: none; border-color: var(--cyber-cyan); }
+.project-card .bracket-tr { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+.project-card .bracket-bl { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+.project-card .bracket-br { bottom: 12px; right: 12px; border-left: none; border-top: none; border-color: var(--cyber-cyan); }
+
+.project-card:hover .card-bracket {
+  width: 18px;
+  height: 18px;
+}
+
+/* Image Container */
+.project-image-container {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: #08080c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+  filter: grayscale(30%);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-img {
+  opacity: 0.95;
+  filter: grayscale(0%) scale(1.05);
+}
+
+/* High Tech Image Hover Overlay */
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 5;
+}
+
+.project-image-container:hover .project-overlay {
+  opacity: 1;
+}
+
+.view-project-btn {
+  border: 1px solid var(--cyber-cyan);
+  background: transparent;
+  color: var(--cyber-cyan);
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.view-project-btn:hover {
+  background: var(--cyber-cyan);
+  color: #000000;
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+  transform: scale(1.05);
+}
+
+/* Details Section */
+.project-details {
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-telemetry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.project-category {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.project-port {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--cyber-pink);
+  background: rgba(255, 0, 85, 0.08);
+  border: 1px solid rgba(255, 0, 85, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.project-name {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 15px 0;
+  line-height: 1.2;
+}
+
+.project-desc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 25px;
+  flex: 1;
+}
+
+/* Digital Grid Specs */
+.project-telemetry-grid {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 14px 0;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.p-tel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.p-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.p-val {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.p-val.text-cyan { color: var(--cyber-cyan); }
+.p-val.text-green { 
+  color: #00ff66; 
+  background: rgba(0, 255, 102, 0.08);
+  border: 1px solid rgba(0, 255, 102, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Premium micro-tag capsules */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.project-tags span:hover {
+  border-color: rgba(255, 0, 85, 0.3);
+  color: var(--text-primary);
+  background: rgba(255, 0, 85, 0.03);
+  box-shadow: 0 0 10px rgba(255, 0, 85, 0.1);
+}
+
+/* Responsive grid layout queries */
+@media (max-width: 991px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-title {
+    font-size: 2.8rem;
+  }
+  .project-name {
+    font-size: 1.4rem;
+  }
+  .project-image-container {
+    height: 200px;
+  }
+  .project-details {
+    padding: 20px;
+  }
+}
