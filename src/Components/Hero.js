@@ -1,35 +1,18 @@
 import React from 'react';
+import { content } from '../content';
+import './Hero.css';
 
-const Hero = () => {
-  return (
-    <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden">
-      <div className="mesh-gradient animate-mesh"></div>
-      
-      <div className="section-container text-center reveal">
-        <h2 className="text-accent text-lg font-mono mb-4 tracking-[0.3em] uppercase">
-          Frontend Developer
-        </h2>
-        <h1 className="text-7xl md:text-9xl font-bold mb-8 tracking-tighter text-white">
-        Deepak<span className="text-accent">.</span>
-        </h1>
-    
-        <div className="flex flex-col sm:flex-row gap-6 justify-center">
-          <a href="#projects" className="btn-primary">
-            Explore My Work
-          </a>
-          <a href="#contact" className="px-8 py-3 bg-white/5 backdrop-blur-md border border-white/10 text-white font-bold rounded-lg hover:bg-white/10 transition-all">
-            Get In Touch
-          </a>
-        </div>
+export default function Hero() {
+  return <section className="hero-section" id="home">
+    <div className="hero-content">
+      <div className="hero-eyebrow"><i />{content.role}<i /></div>
+      <h1>{content.name.toUpperCase()}</h1>
+      <p>{content.taglineBefore}<strong>{content.taglineHighlightOne}</strong>{content.taglineMiddle}<strong>{content.taglineHighlightTwo}</strong></p>
+      <div className="hero-actions">
+        <a className="hero-button hero-button-primary" href="#projects">{content.heroActions.work}</a>
+        <a className="hero-button" href="#contact">{content.heroActions.contact}</a>
       </div>
-      
-      <div className="absolute bottom-10 animate-bounce text-accent/30 hidden md:block">
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-        </svg>
-      </div>
-    </section>
-  );
-};
-
-export default Hero;
+      <a href="#about" className="scroll-cue"><span />{content.heroActions.scroll}</a>
+    </div>
+  </section>;
+}
